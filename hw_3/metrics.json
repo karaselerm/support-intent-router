@@ -1,0 +1,934 @@
+{
+  "environment": {
+    "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "scikit_learn": "1.7.2",
+    "numeric_library_threads": 1
+  },
+  "candidates": {
+    "B0": {
+      "family": "B0",
+      "C": null,
+      "selection_macro_f1": 0.00047109752992105936,
+      "sha256": "7bd80d4475a980bff89b3c0f3cb33e438a8728dbe244b13a4c90baa12471618a",
+      "fit_seconds": 0.026974417000019457,
+      "peak_fit_rss_bytes": 120487936,
+      "artifact_bytes": 2175,
+      "iterations": null
+    },
+    "B1": {
+      "family": "B1",
+      "C": 1.0,
+      "selection_macro_f1": 0.7927395428484476,
+      "sha256": "e2ddc58f1d32e57de38672f657d4e8dd98a0843b81dbfd5071ba44cb649eaad2",
+      "fit_seconds": 3.720250499998656,
+      "peak_fit_rss_bytes": 589643776,
+      "artifact_bytes": 8415296,
+      "iterations": 27
+    },
+    "M1_C0.5": {
+      "family": "M1",
+      "C": 0.5,
+      "selection_macro_f1": 0.8315509053552945,
+      "sha256": "54351d9b2bee3a36c9254962e8b4ab6962f04d7af4de6400d4c0802948b13476",
+      "fit_seconds": 12.857759417001944,
+      "peak_fit_rss_bytes": 1640366080,
+      "artifact_bytes": 26558749,
+      "iterations": 25
+    },
+    "M1_C1": {
+      "family": "M1",
+      "C": 1.0,
+      "selection_macro_f1": 0.8509265033442707,
+      "sha256": "e469ec14888cd85302693cbeec1fba2aedbdac996dab4ca472f4518880b21b22",
+      "fit_seconds": 15.92880950000108,
+      "peak_fit_rss_bytes": 1639350272,
+      "artifact_bytes": 26555347,
+      "iterations": 30
+    },
+    "M1_C2": {
+      "family": "M1",
+      "C": 2.0,
+      "selection_macro_f1": 0.8680758052492208,
+      "sha256": "cdb2fd69ac2aa3a121c8c8c01ae114b2d35eff1ec5ab831fc8c8cfbe2bef5bfd",
+      "fit_seconds": 15.02934679199825,
+      "peak_fit_rss_bytes": 1632665600,
+      "artifact_bytes": 26548327,
+      "iterations": 29
+    }
+  },
+  "best_m1": "M1_C2",
+  "selection": {
+    "B0": {
+      "n": 2003,
+      "accuracy": 0.018472291562656017,
+      "macro_f1": 0.00047109752992105936,
+      "top3_accuracy": null,
+      "confused_pairs": [
+        {
+          "intents": [
+            "card_arrival",
+            "card_delivery_estimate"
+          ],
+          "support": [
+            31,
+            22
+          ],
+          "errors": [
+            0,
+            0
+          ]
+        },
+        {
+          "intents": [
+            "top_up_failed",
+            "top_up_reverted"
+          ],
+          "support": [
+            31,
+            28
+          ],
+          "errors": [
+            0,
+            0
+          ]
+        }
+      ],
+      "rare_recall": {
+        "contactless_not_working": {
+          "n": 7,
+          "recall": 0.0
+        },
+        "virtual_card_not_working": {
+          "n": 8,
+          "recall": 0.0
+        }
+      }
+    },
+    "B1": {
+      "n": 2003,
+      "accuracy": 0.8057913130304544,
+      "macro_f1": 0.7927395428484476,
+      "top3_accuracy": 0.928607089365951,
+      "confused_pairs": [
+        {
+          "intents": [
+            "card_arrival",
+            "card_delivery_estimate"
+          ],
+          "support": [
+            31,
+            22
+          ],
+          "errors": [
+            1,
+            2
+          ]
+        },
+        {
+          "intents": [
+            "top_up_failed",
+            "top_up_reverted"
+          ],
+          "support": [
+            31,
+            28
+          ],
+          "errors": [
+            2,
+            2
+          ]
+        }
+      ],
+      "rare_recall": {
+        "contactless_not_working": {
+          "n": 7,
+          "recall": 0.5714285714285714
+        },
+        "virtual_card_not_working": {
+          "n": 8,
+          "recall": 0.125
+        }
+      }
+    },
+    "M1": {
+      "n": 2003,
+      "accuracy": 0.8716924613080379,
+      "macro_f1": 0.8680758052492208,
+      "top3_accuracy": 0.9615576635047429,
+      "confused_pairs": [
+        {
+          "intents": [
+            "card_arrival",
+            "card_delivery_estimate"
+          ],
+          "support": [
+            31,
+            22
+          ],
+          "errors": [
+            1,
+            2
+          ]
+        },
+        {
+          "intents": [
+            "top_up_failed",
+            "top_up_reverted"
+          ],
+          "support": [
+            31,
+            28
+          ],
+          "errors": [
+            1,
+            2
+          ]
+        }
+      ],
+      "rare_recall": {
+        "contactless_not_working": {
+          "n": 7,
+          "recall": 1.0
+        },
+        "virtual_card_not_working": {
+          "n": 8,
+          "recall": 0.625
+        }
+      }
+    }
+  },
+  "policy": {
+    "B1": {
+      "threshold": 0.23312741971282055,
+      "accepted": 964,
+      "errors": 48,
+      "accepted_accuracy": 0.950207468879668,
+      "accuracy_wilson_95": [
+        0.9346008545695474,
+        0.9622402469241309
+      ],
+      "coverage": 0.48296593186372744,
+      "critical_by_true_label": {
+        "lost_or_stolen_card": {
+          "n": 15,
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "compromised_card": {
+          "n": 18,
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "card_payment_not_recognised": {
+          "n": 35,
+          "accepted": 1,
+          "rate": 0.02857142857142857
+        }
+      },
+      "log_loss": 1.6473886743658201,
+      "ece_10_bins": 0.5283296105346467
+    },
+    "M1": {
+      "threshold": 0.29605834126599356,
+      "accepted": 1553,
+      "errors": 77,
+      "accepted_accuracy": 0.9504185447520928,
+      "accuracy_wilson_95": [
+        0.9384669434413114,
+        0.9601473580173233
+      ],
+      "coverage": 0.7780561122244489,
+      "critical_by_true_label": {
+        "lost_or_stolen_card": {
+          "n": 15,
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "compromised_card": {
+          "n": 18,
+          "accepted": 0,
+          "rate": 0.0
+        },
+        "card_payment_not_recognised": {
+          "n": 35,
+          "accepted": 1,
+          "rate": 0.02857142857142857
+        }
+      },
+      "log_loss": 0.8198454866865682,
+      "ece_10_bins": 0.30664251275736026
+    }
+  },
+  "typos": {
+    "B1": {
+      "n": 1922,
+      "clean_accuracy": 0.8048907388137357,
+      "typo_accuracy": 0.6633714880332986
+    },
+    "M1": {
+      "n": 1922,
+      "clean_accuracy": 0.8704474505723205,
+      "typo_accuracy": 0.7804370447450573
+    }
+  },
+  "test": {
+    "full": {
+      "B0": {
+        "n": 3080,
+        "accuracy": 0.012987012987012988,
+        "macro_f1": 0.000333000333000333,
+        "top3_accuracy": null,
+        "confused_pairs": [
+          {
+            "intents": [
+              "card_arrival",
+              "card_delivery_estimate"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              0,
+              0
+            ]
+          },
+          {
+            "intents": [
+              "top_up_failed",
+              "top_up_reverted"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              0,
+              0
+            ]
+          }
+        ],
+        "rare_recall": {
+          "contactless_not_working": {
+            "n": 40,
+            "recall": 0.0
+          },
+          "virtual_card_not_working": {
+            "n": 40,
+            "recall": 0.0
+          }
+        }
+      },
+      "B1": {
+        "n": 3080,
+        "accuracy": 0.8185064935064935,
+        "macro_f1": 0.814192374386157,
+        "top3_accuracy": 0.9337662337662338,
+        "confused_pairs": [
+          {
+            "intents": [
+              "card_arrival",
+              "card_delivery_estimate"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              4,
+              2
+            ]
+          },
+          {
+            "intents": [
+              "top_up_failed",
+              "top_up_reverted"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              2,
+              4
+            ]
+          }
+        ],
+        "rare_recall": {
+          "contactless_not_working": {
+            "n": 40,
+            "recall": 0.4
+          },
+          "virtual_card_not_working": {
+            "n": 40,
+            "recall": 0.175
+          }
+        },
+        "routing": {
+          "threshold": 0.23312741971282055,
+          "accepted": 1567,
+          "errors": 91,
+          "accepted_accuracy": 0.9419272495213784,
+          "accuracy_wilson_95": [
+            0.9292303140762738,
+            0.9524627379009677
+          ],
+          "coverage": 0.5087662337662338,
+          "critical_by_true_label": {
+            "lost_or_stolen_card": {
+              "n": 40,
+              "accepted": 0,
+              "rate": 0.0
+            },
+            "compromised_card": {
+              "n": 40,
+              "accepted": 0,
+              "rate": 0.0
+            },
+            "card_payment_not_recognised": {
+              "n": 40,
+              "accepted": 2,
+              "rate": 0.05
+            }
+          }
+        }
+      },
+      "M1": {
+        "n": 3080,
+        "accuracy": 0.8834415584415585,
+        "macro_f1": 0.8835444013009137,
+        "top3_accuracy": 0.9597402597402598,
+        "confused_pairs": [
+          {
+            "intents": [
+              "card_arrival",
+              "card_delivery_estimate"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              5,
+              2
+            ]
+          },
+          {
+            "intents": [
+              "top_up_failed",
+              "top_up_reverted"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              2,
+              2
+            ]
+          }
+        ],
+        "rare_recall": {
+          "contactless_not_working": {
+            "n": 40,
+            "recall": 0.825
+          },
+          "virtual_card_not_working": {
+            "n": 40,
+            "recall": 0.625
+          }
+        },
+        "routing": {
+          "threshold": 0.29605834126599356,
+          "accepted": 2380,
+          "errors": 121,
+          "accepted_accuracy": 0.9491596638655462,
+          "accuracy_wilson_95": [
+            0.9395879402202961,
+            0.9572837842347716
+          ],
+          "coverage": 0.7727272727272727,
+          "critical_by_true_label": {
+            "lost_or_stolen_card": {
+              "n": 40,
+              "accepted": 1,
+              "rate": 0.025
+            },
+            "compromised_card": {
+              "n": 40,
+              "accepted": 1,
+              "rate": 0.025
+            },
+            "card_payment_not_recognised": {
+              "n": 40,
+              "accepted": 2,
+              "rate": 0.05
+            }
+          }
+        }
+      },
+      "delta_macro_f1": 0.06935202691475673,
+      "bootstrap": {
+        "groups": 3060,
+        "rounds": 1000,
+        "macro_f1_95": {
+          "B1": [
+            0.7985769090575153,
+            0.8255740520786068
+          ],
+          "M1": [
+            0.8706004764684181,
+            0.8937647400755454
+          ],
+          "M1_minus_B1": [
+            0.05957382086010606,
+            0.07982195462298372
+          ]
+        }
+      }
+    },
+    "without_exact": {
+      "B0": {
+        "n": 3073,
+        "accuracy": 0.013016596160104133,
+        "macro_f1": 0.0003337491291233662,
+        "top3_accuracy": null,
+        "confused_pairs": [
+          {
+            "intents": [
+              "card_arrival",
+              "card_delivery_estimate"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              0,
+              0
+            ]
+          },
+          {
+            "intents": [
+              "top_up_failed",
+              "top_up_reverted"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              0,
+              0
+            ]
+          }
+        ],
+        "rare_recall": {
+          "contactless_not_working": {
+            "n": 40,
+            "recall": 0.0
+          },
+          "virtual_card_not_working": {
+            "n": 40,
+            "recall": 0.0
+          }
+        }
+      },
+      "B1": {
+        "n": 3073,
+        "accuracy": 0.8180930686625447,
+        "macro_f1": 0.8135066136004114,
+        "top3_accuracy": 0.933615359583469,
+        "confused_pairs": [
+          {
+            "intents": [
+              "card_arrival",
+              "card_delivery_estimate"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              4,
+              2
+            ]
+          },
+          {
+            "intents": [
+              "top_up_failed",
+              "top_up_reverted"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              2,
+              4
+            ]
+          }
+        ],
+        "rare_recall": {
+          "contactless_not_working": {
+            "n": 40,
+            "recall": 0.4
+          },
+          "virtual_card_not_working": {
+            "n": 40,
+            "recall": 0.175
+          }
+        },
+        "routing": {
+          "threshold": 0.23312741971282055,
+          "accepted": 1561,
+          "errors": 91,
+          "accepted_accuracy": 0.9417040358744395,
+          "accuracy_wilson_95": [
+            0.9289603315352268,
+            0.9522791015248169
+          ],
+          "coverage": 0.5079726651480638,
+          "critical_by_true_label": {
+            "lost_or_stolen_card": {
+              "n": 40,
+              "accepted": 0,
+              "rate": 0.0
+            },
+            "compromised_card": {
+              "n": 39,
+              "accepted": 0,
+              "rate": 0.0
+            },
+            "card_payment_not_recognised": {
+              "n": 40,
+              "accepted": 2,
+              "rate": 0.05
+            }
+          }
+        }
+      },
+      "M1": {
+        "n": 3073,
+        "accuracy": 0.8831760494630654,
+        "macro_f1": 0.8832213905459453,
+        "top3_accuracy": 0.9596485519036771,
+        "confused_pairs": [
+          {
+            "intents": [
+              "card_arrival",
+              "card_delivery_estimate"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              5,
+              2
+            ]
+          },
+          {
+            "intents": [
+              "top_up_failed",
+              "top_up_reverted"
+            ],
+            "support": [
+              40,
+              40
+            ],
+            "errors": [
+              2,
+              2
+            ]
+          }
+        ],
+        "rare_recall": {
+          "contactless_not_working": {
+            "n": 40,
+            "recall": 0.825
+          },
+          "virtual_card_not_working": {
+            "n": 40,
+            "recall": 0.625
+          }
+        },
+        "routing": {
+          "threshold": 0.29605834126599356,
+          "accepted": 2374,
+          "errors": 121,
+          "accepted_accuracy": 0.9490311710193766,
+          "accuracy_wilson_95": [
+            0.939436098104246,
+            0.9571754030920447
+          ],
+          "coverage": 0.7725349821021803,
+          "critical_by_true_label": {
+            "lost_or_stolen_card": {
+              "n": 40,
+              "accepted": 1,
+              "rate": 0.025
+            },
+            "compromised_card": {
+              "n": 39,
+              "accepted": 1,
+              "rate": 0.02564102564102564
+            },
+            "card_payment_not_recognised": {
+              "n": 40,
+              "accepted": 2,
+              "rate": 0.05
+            }
+          }
+        }
+      },
+      "delta_macro_f1": 0.06971477694553385,
+      "bootstrap": {
+        "groups": 3053,
+        "rounds": 1000,
+        "macro_f1_95": {
+          "B1": [
+            0.7974745019411029,
+            0.8248100471436883
+          ],
+          "M1": [
+            0.8702661375176494,
+            0.8934726640337519
+          ],
+          "M1_minus_B1": [
+            0.06114826050606423,
+            0.08023096464584151
+          ]
+        }
+      }
+    },
+    "without_exact_or_near": {
+      "B0": {
+        "n": 2969,
+        "accuracy": 0.012462108454024925,
+        "macro_f1": 0.00031970690653325385,
+        "top3_accuracy": null,
+        "confused_pairs": [
+          {
+            "intents": [
+              "card_arrival",
+              "card_delivery_estimate"
+            ],
+            "support": [
+              39,
+              39
+            ],
+            "errors": [
+              0,
+              0
+            ]
+          },
+          {
+            "intents": [
+              "top_up_failed",
+              "top_up_reverted"
+            ],
+            "support": [
+              39,
+              40
+            ],
+            "errors": [
+              0,
+              0
+            ]
+          }
+        ],
+        "rare_recall": {
+          "contactless_not_working": {
+            "n": 40,
+            "recall": 0.0
+          },
+          "virtual_card_not_working": {
+            "n": 40,
+            "recall": 0.0
+          }
+        }
+      },
+      "B1": {
+        "n": 2969,
+        "accuracy": 0.8140788144156281,
+        "macro_f1": 0.8101685642861921,
+        "top3_accuracy": 0.9316268103738633,
+        "confused_pairs": [
+          {
+            "intents": [
+              "card_arrival",
+              "card_delivery_estimate"
+            ],
+            "support": [
+              39,
+              39
+            ],
+            "errors": [
+              4,
+              1
+            ]
+          },
+          {
+            "intents": [
+              "top_up_failed",
+              "top_up_reverted"
+            ],
+            "support": [
+              39,
+              40
+            ],
+            "errors": [
+              2,
+              4
+            ]
+          }
+        ],
+        "rare_recall": {
+          "contactless_not_working": {
+            "n": 40,
+            "recall": 0.4
+          },
+          "virtual_card_not_working": {
+            "n": 40,
+            "recall": 0.175
+          }
+        },
+        "routing": {
+          "threshold": 0.23312741971282055,
+          "accepted": 1475,
+          "errors": 85,
+          "accepted_accuracy": 0.9423728813559322,
+          "accuracy_wilson_95": [
+            0.9292911617857333,
+            0.9531563732195913
+          ],
+          "coverage": 0.4968002694509936,
+          "critical_by_true_label": {
+            "lost_or_stolen_card": {
+              "n": 40,
+              "accepted": 0,
+              "rate": 0.0
+            },
+            "compromised_card": {
+              "n": 39,
+              "accepted": 0,
+              "rate": 0.0
+            },
+            "card_payment_not_recognised": {
+              "n": 40,
+              "accepted": 2,
+              "rate": 0.05
+            }
+          }
+        }
+      },
+      "M1": {
+        "n": 2969,
+        "accuracy": 0.8807679353317616,
+        "macro_f1": 0.8811598425659828,
+        "top3_accuracy": 0.9582350959919165,
+        "confused_pairs": [
+          {
+            "intents": [
+              "card_arrival",
+              "card_delivery_estimate"
+            ],
+            "support": [
+              39,
+              39
+            ],
+            "errors": [
+              5,
+              1
+            ]
+          },
+          {
+            "intents": [
+              "top_up_failed",
+              "top_up_reverted"
+            ],
+            "support": [
+              39,
+              40
+            ],
+            "errors": [
+              2,
+              2
+            ]
+          }
+        ],
+        "rare_recall": {
+          "contactless_not_working": {
+            "n": 40,
+            "recall": 0.825
+          },
+          "virtual_card_not_working": {
+            "n": 40,
+            "recall": 0.625
+          }
+        },
+        "routing": {
+          "threshold": 0.29605834126599356,
+          "accepted": 2271,
+          "errors": 116,
+          "accepted_accuracy": 0.9489211800968737,
+          "accuracy_wilson_95": [
+            0.9390843231353909,
+            0.9572418766943953
+          ],
+          "coverage": 0.7649040080835298,
+          "critical_by_true_label": {
+            "lost_or_stolen_card": {
+              "n": 40,
+              "accepted": 1,
+              "rate": 0.025
+            },
+            "compromised_card": {
+              "n": 39,
+              "accepted": 1,
+              "rate": 0.02564102564102564
+            },
+            "card_payment_not_recognised": {
+              "n": 40,
+              "accepted": 2,
+              "rate": 0.05
+            }
+          }
+        }
+      },
+      "delta_macro_f1": 0.07099127827979068,
+      "bootstrap": {
+        "groups": 2953,
+        "rounds": 1000,
+        "macro_f1_95": {
+          "B1": [
+            0.794203701126267,
+            0.8227609884765306
+          ],
+          "M1": [
+            0.8676430992808265,
+            0.8908632373168136
+          ],
+          "M1_minus_B1": [
+            0.061075827124829354,
+            0.0822222173937299
+          ]
+        }
+      }
+    }
+  },
+  "decision": {
+    "development_quality_and_resources": {
+      "B1": false,
+      "M1": true
+    },
+    "offline_candidate_before_test": "M1",
+    "offline_gate_passed": false
+  },
+  "test_overlap": {
+    "exact": 7,
+    "exact_or_near": 111
+  }
+}
