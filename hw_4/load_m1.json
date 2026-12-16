@@ -1,0 +1,61 @@
+{
+  "model_version": "m1-6f5a91c2cfe1",
+  "platform": "macOS-15.2-arm64-arm-64bit-Mach-O",
+  "python": "3.13.5",
+  "client_workers": 32,
+  "client_socket_timeout_seconds": 1.0,
+  "warmup": {
+    "target_rps": 20,
+    "seconds": 5
+  },
+  "phases": {
+    "steady": {
+      "target_rps": 5,
+      "scheduled_seconds": 60,
+      "requests": 300,
+      "responses": {
+        "200": 300
+      },
+      "error_pct": 0.0,
+      "successful_rps": 5.0,
+      "latency_ms": {
+        "p50": 20.057,
+        "p95": 28.776,
+        "p99": 32.553
+      },
+      "peak_sampled_rss_mib": 240.95
+    },
+    "burst": {
+      "target_rps": 20,
+      "scheduled_seconds": 60,
+      "requests": 1200,
+      "responses": {
+        "200": 1200
+      },
+      "error_pct": 0.0,
+      "successful_rps": 20.0,
+      "latency_ms": {
+        "p50": 16.213,
+        "p95": 20.714,
+        "p99": 27.702
+      },
+      "peak_sampled_rss_mib": 241.36
+    },
+    "long_text_burst": {
+      "target_rps": 20,
+      "scheduled_seconds": 60,
+      "requests": 1200,
+      "responses": {
+        "200": 1200
+      },
+      "error_pct": 0.0,
+      "successful_rps": 20.0,
+      "latency_ms": {
+        "p50": 19.007,
+        "p95": 22.109,
+        "p99": 24.827
+      },
+      "peak_sampled_rss_mib": 241.55
+    }
+  }
+}

@@ -4,10 +4,17 @@ version = "0.1.0"
 description = "Учебный проект маршрутизации обращений поддержки на BANKING77"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
-dependencies = []
+dependencies = [
+    "fastapi==0.124.4",
+    "joblib==1.5.3",
+    "numpy==2.3.3",
+    "scikit-learn==1.7.2",
+    "uvicorn==0.38.0",
+]
 
 [dependency-groups]
 dev = [
+    "httpx==0.28.1",
     "pre-commit==4.3.0",
     "pre-commit-hooks==6.0.0",
     "ruff==0.14.3",
