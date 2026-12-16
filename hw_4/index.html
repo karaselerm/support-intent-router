@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маршрутизация обращений · Intent Router</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#221e3c;--muted:#69677d;--purple:#6643df;--line:#e4e2ed}
+body{margin:0;background:#f8f8fc;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}
+nav,main{width:min(1060px,91%);margin:auto}
+nav,.brand,.row,.status,button,.tag{display:flex;align-items:center;gap:9px}
+nav,.row{justify-content:space-between}
+nav{height:74px}
+.brand{font-size:20px;font-weight:720;letter-spacing:-.7px}
+.status{color:var(--muted);font-size:14px}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#a09bac;box-shadow:0 0 0 4px #f4f3f8}
+.status.live:before{background:#16ab77;box-shadow:0 0 0 4px #e2f8f0}
+.intro{position:relative;padding:70px 0 34px}
+.plane{position:absolute;right:2%;bottom:18px;width:27%;max-width:275px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,44px);line-height:1.13;letter-spacing:-1.6px}
+.intro p{margin-top:13px;font-size:17px;color:var(--muted)}
+main{padding-bottom:50px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
+form,section{padding:32px;border-radius:24px;border:1px solid var(--line);background:white;box-shadow:0 6px 26px #29205006}
+h2{display:flex;align-items:center;gap:11px;font-size:21px;letter-spacing:-.6px}
+h2 svg{color:var(--purple)}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit;justify-content:center}
+button:focus-visible,summary:focus-visible{outline:3px solid #aa96fc;outline-offset:3px}
+#clear{font-size:14px;color:var(--muted);padding:4px}
+#clear:hover{color:var(--purple)}
+.field{border:1px solid #dcd9e9;border-radius:15px;margin:23px 0 18px;padding:16px;background:#fcfcfe}
+.field:focus-within{border-color:#896df1;box-shadow:0 0 0 3px #eee9ff}
+textarea{display:block;width:100%;height:111px;padding:0;resize:vertical;font-family:inherit;font-size:17px;line-height:1.5;color:inherit;outline:none;border:none;background:transparent}
+small,.field .row{font-size:13px;color:var(--muted)}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 25px}
+.examples button{border:1px solid var(--line);border-radius:24px;padding:7px 13px;font-size:14px}
+.examples button:hover,.examples .chosen{background:#f2efff;border-color:#cfc3ff;color:#5835c8}
+#submit{width:100%;background:var(--purple);font-weight:600;color:white;border-radius:13px;height:53px;font-size:16px;box-shadow:0 4px 10px #6844de20}
+#submit:hover{background:#5532cf}
+#submit:disabled{opacity:.55;cursor:default}
+section{background:linear-gradient(125deg,#f3efff,#eeeaff);border-color:#e1dbfc;min-height:100%}
+.tag{display:inline-flex;font-size:13px;font-weight:600;color:#12654f;background:#d7f6e9;padding:6px 12px;border-radius:18px;margin:26px 0 14px}
+.tag.manual{background:#ffedcc;color:#89500f}
+h3{font-size:28px;letter-spacing:-.9px;line-height:1.2}
+#intent{font:14px monospace;color:#70668c;margin:8px 0 24px;overflow-wrap:anywhere}
+strong{font-size:19px;color:#5635c8}
+.track{height:8px;background:#ddd5fa;border-radius:10px;margin:10px 0 20px;overflow:hidden}
+#meter{height:100%;background:linear-gradient(90deg,#876af4,#6541df);border-radius:inherit}
+#note,#message{color:#5d5775;line-height:1.55}
+#message{margin-top:32px}
+details{margin-top:22px;border-top:1px solid #dcd5f5;padding-top:16px}
+summary{cursor:pointer;font-size:14px;color:#5d41bc}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+footer{padding:21px 3px;color:var(--muted);font-size:13px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+@media(min-width:710px) and (max-width:1000px){
+  main,nav{width:94%}
+  nav{height:64px}
+  .intro{padding:38px 0 28px}
+  .intro p{font-size:15px;max-width:66%}
+  .plane{width:26%;bottom:22px}
+  .grid{grid-template-columns:1.04fr 1fr;gap:14px}
+  form,section{padding:20px;border-radius:20px}
+  h2{font-size:18px;gap:7px}
+  h3{font-size:24px}
+  .examples{gap:5px}
+  .examples button{padding:7px 8px;font-size:12px}
+  .tag{font-size:12px}
+  textarea{height:130px}
+}
+@media(max-width:709px){.plane{display:none}.grid{grid-template-columns:1fr}.intro{padding:38px 0 25px}form,section{padding:24px}.intro p{font-size:16px}}
+@media(max-width:520px){.brand{font-size:17px}.status{font-size:12px}nav{height:62px}h2{font-size:18px}form,section{padding:19px}.examples button{padding:6px 10px;font-size:13px}.grid{gap:16px}textarea{height:95px}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><nav>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+<rect width="36" height="36" rx="11" fill="#6643df"/>
+<path d="M10 26V15M6 17l4-4 4 4m-4 9c0-12 15-3 15-16m-5 3 5-4 4 5" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>Intent Router</div>
+<div class="status" id="status">Проверка модели</div>
+</nav></header>
+<main>
+<div class="intro">
+<svg class="plane" viewBox="0 0 280 140" aria-hidden="true">
+<path d="M7 111C95 148 110 52 67 72S103 159 174 69" stroke="#ad97ee" stroke-width="2.4" stroke-linecap="round" fill="none" stroke-dasharray="5 7"/>
+<g stroke-linejoin="round" stroke-width="3">
+<path d="M124 52 251 14 204 116 171 78 153 94 156 66Z" fill="#b5a2ff" stroke="#b5a2ff"/>
+<path d="M153 94 170 63 251 14 173 81Z" fill="#5432be" stroke="#5432be"/>
+<path d="M124 52 251 14 156 66Z" fill="#987bfd" stroke="#987bfd"/>
+<path d="M170 73 251 14 204 116Z" fill="#7046eb" stroke="#7046eb"/>
+</g>
+<path fill="#f1ac35" d="M102 20q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12M249 81q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9"/>
+<circle cx="131" cy="114" r="4" fill="#ad97ee"/>
+</svg>
+<h1>Маршрутизация обращений</h1>
+<p>Введите сообщение на английском, чтобы узнать тему и способ обработки.</p>
+</div>
+<div class="grid">
+<form id="form">
+<div class="row"><h2><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 19H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9l-5 3Z"/><path d="M7 9h10M7 14h6"/></svg><label for="ticket">Моё обращение</label></h2>
+<button type="button" id="clear">Очистить</button></div>
+<div class="field">
+<textarea id="ticket" lang="en" maxlength="2000" placeholder="Например, How do I change my PIN?" required>When will my card arrive?</textarea>
+<div class="row"><span>English</span><span id="counter"></span></div>
+</div>
+<small>Попробуйте примеры</small>
+<div class="examples">
+<button type="button" data-text="When will my card arrive?">Доставка карты</button>
+<button type="button" data-text="I lost my card">Потеря карты</button>
+<button type="button" data-text="How can I get a refund?">Возврат</button>
+</div>
+<button id="submit">Определить тему <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</form>
+<section aria-live="polite">
+<h2><svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"><path d="M10 4Q11 13 19 14Q11 15 10 23Q9 15 1 14Q9 13 10 4ZM19 1Q19 6 24 6Q19 6 19 11Q19 6 14 6Q19 6 19 1Z"/></svg>Результат</h2>
+<p id="message"></p>
+<div id="result" hidden>
+<div class="tag" id="tag"></div>
+<h3 id="topic"></h3>
+<p id="intent"></p>
+<div class="row"><span>Уверенность модели</span><strong id="score"></strong></div>
+<div class="track"><div id="meter"></div></div>
+<p id="note"></p>
+<details><summary>Ответ API</summary><pre id="raw"></pre></details>
+</div>
+</section>
+</div>
+<footer class="row"><span>BANKING77 · 77 тем</span><a href="/docs">Документация API ↗</a></footer>
+</main>
+<script>
+const topics = {
+  "card_arrival": "Получение карты",
+  "card_linking": "Привязка карты",
+  "exchange_rate": "Курс обмена валют",
+  "card_payment_wrong_exchange_rate": "Неверный курс при оплате картой",
+  "extra_charge_on_statement": "Лишнее списание в выписке",
+  "pending_cash_withdrawal": "Снятие наличных в обработке",
+  "fiat_currency_support": "Поддерживаемые валюты",
+  "card_delivery_estimate": "Срок доставки карты",
+  "automatic_top_up": "Автопополнение",
+  "card_not_working": "Карта не работает",
+  "exchange_via_app": "Обмен валют в приложении",
+  "lost_or_stolen_card": "Потеря или кража карты",
+  "age_limit": "Возрастные ограничения",
+  "pin_blocked": "Блокировка ПИН-кода",
+  "contactless_not_working": "Бесконтактная оплата не работает",
+  "top_up_by_bank_transfer_charge": "Комиссия за пополнение переводом",
+  "pending_top_up": "Пополнение в обработке",
+  "cancel_transfer": "Отмена перевода",
+  "top_up_limits": "Лимиты пополнения",
+  "wrong_amount_of_cash_received": "Банкомат выдал неверную сумму",
+  "card_payment_fee_charged": "Комиссия за оплату картой",
+  "transfer_not_received_by_recipient": "Перевод не дошёл до получателя",
+  "supported_cards_and_currencies": "Поддерживаемые карты и валюты",
+  "getting_virtual_card": "Получение виртуальной карты",
+  "card_acceptance": "Где принимают карту",
+  "top_up_reverted": "Отмена пополнения",
+  "balance_not_updated_after_cheque_or_cash_deposit": "Баланс после внесения наличных или чека",
+  "card_payment_not_recognised": "Неизвестная оплата картой",
+  "edit_personal_details": "Изменение личных данных",
+  "why_verify_identity": "Зачем подтверждать личность",
+  "unable_to_verify_identity": "Ошибка подтверждения личности",
+  "get_physical_card": "Получение пластиковой карты",
+  "visa_or_mastercard": "Выбор между Visa и Mastercard",
+  "topping_up_by_card": "Пополнение с карты",
+  "disposable_card_limits": "Лимиты одноразовой карты",
+  "compromised_card": "Утечка данных карты",
+  "atm_support": "Доступные банкоматы",
+  "direct_debit_payment_not_recognised": "Неизвестное прямое списание",
+  "passcode_forgotten": "Забытый код доступа",
+  "declined_cash_withdrawal": "Отказ в выдаче наличных",
+  "pending_card_payment": "Оплата картой в обработке",
+  "lost_or_stolen_phone": "Потеря или кража телефона",
+  "request_refund": "Запрос на возврат средств",
+  "declined_transfer": "Перевод отклонён",
+  "Refund_not_showing_up": "Возврат не поступил",
+  "declined_card_payment": "Оплата картой отклонена",
+  "pending_transfer": "Перевод в обработке",
+  "terminate_account": "Закрытие счёта",
+  "card_swallowed": "Банкомат удержал карту",
+  "transaction_charged_twice": "Двойное списание",
+  "verify_source_of_funds": "Подтверждение источника средств",
+  "transfer_timing": "Срок перевода",
+  "reverted_card_payment?": "Отмена оплаты картой",
+  "change_pin": "Изменение ПИН-кода",
+  "beneficiary_not_allowed": "Запрет перевода получателю",
+  "transfer_fee_charged": "Комиссия за перевод",
+  "receiving_money": "Получение денег",
+  "failed_transfer": "Ошибка перевода",
+  "transfer_into_account": "Перевод на счёт",
+  "verify_top_up": "Подтверждение пополнения",
+  "getting_spare_card": "Дополнительная карта",
+  "top_up_by_cash_or_cheque": "Пополнение наличными или чеком",
+  "order_physical_card": "Заказ пластиковой карты",
+  "virtual_card_not_working": "Виртуальная карта не работает",
+  "wrong_exchange_rate_for_cash_withdrawal": "Неверный курс при снятии наличных",
+  "get_disposable_virtual_card": "Одноразовая виртуальная карта",
+  "top_up_failed": "Ошибка пополнения",
+  "balance_not_updated_after_bank_transfer": "Баланс после банковского перевода",
+  "cash_withdrawal_not_recognised": "Неизвестное снятие наличных",
+  "exchange_charge": "Комиссия за обмен валют",
+  "top_up_by_card_charge": "Комиссия за пополнение с карты",
+  "activate_my_card": "Активация карты",
+  "cash_withdrawal_charge": "Комиссия за снятие наличных",
+  "card_about_to_expire": "Истечение срока действия карты",
+  "apple_pay_or_google_pay": "Apple Pay или Google Pay",
+  "verify_my_identity": "Подтверждение личности",
+  "country_support": "Доступность по странам"
+};
+const el = id => document.getElementById(id);
+const input = el('ticket');
+const examples = document.querySelectorAll('[data-text]');
+let pending;
+
+function resetResult() {
+  pending?.abort();
+  el('counter').textContent = Array.from(input.value).length + ' / 2000';
+  el('submit').disabled = !input.value.trim();
+  el('result').hidden = true;
+  el('message').hidden = false;
+  el('message').textContent = 'Здесь появятся тема обращения и рекомендация по обработке.';
+  document.querySelector('details').open = false;
+  examples.forEach(button => button.classList.toggle('chosen', button.dataset.text === input.value));
+}
+
+function show(data) {
+  el('message').hidden = true;
+  el('result').hidden = false;
+  el('topic').textContent = topics[data.intent] || data.intent;
+  el('intent').textContent = data.intent;
+  el('score').textContent = data.score.toLocaleString('ru-RU', {style:'percent',maximumFractionDigits:1});
+  el('meter').style.width = data.score * 100 + '%';
+  el('tag').classList.toggle('manual', data.needs_review);
+  el('tag').textContent = data.needs_review ? 'Ручная проверка' : '✓  Автоматическая маршрутизация';
+  el('note').textContent = data.needs_review
+    ? 'Обращение нужно проверить вручную. Модель предлагает тему в качестве подсказки.'
+    : 'Модель рекомендует направить обращение в очередь по этой теме.';
+  el('raw').textContent = JSON.stringify(data, null, 2);
+}
+
+async function predict() {
+  resetResult();
+  if (!input.value.trim()) return;
+  const controller = new AbortController();
+  pending = controller;
+  el('submit').disabled = true;
+  el('message').textContent = 'Определяем тему…';
+  const timer = setTimeout(() => controller.abort('timeout'), 5000);
+  try {
+    const response = await fetch('/predict', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text:input.value}), signal:controller.signal
+    });
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (controller.signal.aborted) return;
+    show(data);
+    el('status').classList.add('live');
+    el('status').textContent = 'Модель доступна';
+  } catch {
+    if (controller.signal.aborted && controller.signal.reason !== 'timeout') return;
+    el('status').classList.remove('live');
+    el('status').textContent = 'Нет ответа';
+    el('message').textContent = 'Не удалось получить прогноз. Проверьте обращение вручную или повторите запрос.';
+  } finally {
+    clearTimeout(timer);
+    if (pending === controller) el('submit').disabled = !input.value.trim();
+  }
+}
+
+input.addEventListener('input', resetResult);
+el('clear').onclick = () => { input.value = ''; resetResult(); input.focus(); };
+examples.forEach(button => button.onclick = () => { input.value = button.dataset.text; predict(); });
+el('form').onsubmit = event => { event.preventDefault(); predict(); };
+predict();
+</script>
+</body>
+</html>

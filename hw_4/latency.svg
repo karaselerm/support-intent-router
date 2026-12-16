@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340" font-family="Arial,sans-serif" font-size="16">
+<rect width="840" height="340" fill="#f7fafc" rx="12"/>
+<text x="24" y="38" font-size="22" font-weight="bold" fill="#172f47">Задержка p95, мс</text>
+<path d="M310 58 V310" stroke="#a9bac5"/>
+<text x="24" y="105" fill="#243952">5 запросов/с</text>
+<text x="276" y="87" fill="#456293">B1</text><rect x="310" y="71" width="192.0" height="19" rx="3" fill="#456293"/><text x="512.0" y="87" fill="#243952">19,20</text>
+<text x="276" y="117" fill="#00796a">M1</text><rect x="310" y="101" width="287.8" height="19" rx="3" fill="#00796a"/><text x="607.8" y="117" fill="#243952">28,78</text>
+<text x="24" y="197" fill="#243952">20 запросов/с</text>
+<text x="276" y="179" fill="#456293">B1</text><rect x="310" y="163" width="187.1" height="19" rx="3" fill="#456293"/><text x="507.1" y="179" fill="#243952">18,71</text>
+<text x="276" y="209" fill="#00796a">M1</text><rect x="310" y="193" width="207.1" height="19" rx="3" fill="#00796a"/><text x="527.1" y="209" fill="#243952">20,71</text>
+<text x="24" y="289" fill="#243952">20 запросов/с · 2 000 знаков</text>
+<text x="276" y="271" fill="#456293">B1</text><rect x="310" y="255" width="171.8" height="19" rx="3" fill="#456293"/><text x="491.8" y="271" fill="#243952">17,18</text>
+<text x="276" y="301" fill="#00796a">M1</text><rect x="310" y="285" width="221.1" height="19" rx="3" fill="#00796a"/><text x="541.1" y="301" fill="#243952">22,11</text>
+</svg>
